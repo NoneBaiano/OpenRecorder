@@ -5,7 +5,7 @@ No ads, no trackers, and no internet permission. Your recordings stay on your de
 <b>Recording</b>
 • Record your screen to MP4 files saved in Movies/Open Recorder
 • Audio: none, internal audio, microphone, or both
-• Internal audio and microphone are saved as independent AAC tracks when both are enabled
+• Internal audio and microphone are mixed into a single audio track when both are enabled
 • Audio sample rate: 44.1 kHz or 48 kHz
 • Audio bitrate: 64, 128, 192, or 256 kbps
 • Video codec: H.264 or H.265
@@ -46,6 +46,5 @@ No ads, no trackers, and no internet permission. Your recordings stay on your de
 • Android asks for your confirmation every time you start a recording
 • Apps that block capture, such as DRM video or apps using FLAG_SECURE, can appear black or silent
 • Internal audio only includes apps that allow playback capture
-• Playback of independent audio tracks depends on the video player
 
 Requires Android 10 or later.

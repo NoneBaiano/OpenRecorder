@@ -67,7 +67,6 @@ final class ScreenRecorder {
     private VirtualDisplay virtualDisplay;
     private Surface surface;
     private InternalAudioRecorder audioRecorder;
-    private InternalAudioRecorder microphoneRecorder;
     private RecordingMuxer recordingMuxer;
     private RecordingMuxer.Track videoOutputTrack;
     private RecordingTimeline timeline;
@@ -184,20 +183,10 @@ final class ScreenRecorder {
                 audioRecorder = new InternalAudioRecorder(
                         context,
                         projection,
-                        audioSource.usesInternalAudio() ? AudioSource.INTERNAL : AudioSource.MICROPHONE,
+                        audioSource,
                         audioSampleRate,
                         audioBitrate);
                 audioRecorder.prepare();
-                if (audioSource == AudioSource.INTERNAL_AND_MICROPHONE) {
-                    // A second encoder produces an independent AAC track in the same MP4.
-                    microphoneRecorder = new InternalAudioRecorder(
-                            context,
-                            projection,
-                            AudioSource.MICROPHONE,
-                            audioSampleRate,
-                            audioBitrate);
-                    microphoneRecorder.prepare();
-                }
             } catch (Exception error) {
                 disableAudio(error);
             }
@@ -224,9 +213,6 @@ final class ScreenRecorder {
         if (audioRecorder != null) {
             try {
                 audioRecorder.start(timeline);
-                if (microphoneRecorder != null) {
-                    microphoneRecorder.start(timeline);
-                }
             } catch (Exception error) {
                 disableAudio(error);
             }
@@ -248,9 +234,6 @@ final class ScreenRecorder {
         if (audioRecorder != null) {
             try {
                 audioRecorder.pause();
-                if (microphoneRecorder != null) {
-                    microphoneRecorder.pause();
-                }
             } catch (Exception error) {
                 disableAudio(error);
             }
@@ -272,9 +255,6 @@ final class ScreenRecorder {
         if (audioRecorder != null) {
             try {
                 audioRecorder.resume();
-                if (microphoneRecorder != null) {
-                    microphoneRecorder.resume();
-                }
             } catch (Exception error) {
                 disableAudio(error);
             }
@@ -298,16 +278,10 @@ final class ScreenRecorder {
         if (audioRecorder != null) {
             audioRecorder.requestStop();
         }
-        if (microphoneRecorder != null) {
-            microphoneRecorder.requestStop();
-        }
 
         if (audioRecorder != null) {
             try {
                 audioRecorder.awaitStopped();
-                if (microphoneRecorder != null) {
-                    microphoneRecorder.awaitStopped();
-                }
             } catch (IOException error) {
                 disableAudio(error);
             }
@@ -356,16 +330,9 @@ final class ScreenRecorder {
     synchronized void release() {
         stopped = true;
         paused = false;
-        if (microphoneRecorder != null) {
-            microphoneRecorder.requestStop();
-        }
         if (audioRecorder != null) {
             audioRecorder.release();
             audioRecorder = null;
-        }
-        if (microphoneRecorder != null) {
-            microphoneRecorder.release();
-            microphoneRecorder = null;
         }
         releaseCaptureResources();
         releaseOutput();
@@ -425,11 +392,7 @@ final class ScreenRecorder {
             pendingVideoTrack = pendingMuxer.createTrack("video");
             videoRecorder.setOutputTrack(pendingVideoTrack);
             if (audioRecorder != null) {
-                audioRecorder.setOutputTrack(pendingMuxer.createTrack(
-                        audioSource.usesInternalAudio() ? "internal audio" : "microphone"));
-            }
-            if (microphoneRecorder != null) {
-                microphoneRecorder.setOutputTrack(pendingMuxer.createTrack("microphone"));
+                audioRecorder.setOutputTrack(pendingMuxer.createTrack(audioTrackName()));
             }
         } catch (Exception error) {
             if (pendingMuxer != null) {
@@ -619,20 +582,20 @@ final class ScreenRecorder {
         surface = null;
     }
 
+    private String audioTrackName() {
+        if (audioSource == AudioSource.INTERNAL_AND_MICROPHONE) {
+            return "mixed audio";
+        }
+        return audioSource.usesInternalAudio() ? "internal audio" : "microphone";
+    }
+
     private void disableAudio(Exception error) {
         boolean notifyListener = !audioFailed;
         audioFailed = true;
         Log.e(TAG, "Audio capture failed; continuing without it", error);
-        if (microphoneRecorder != null) {
-            microphoneRecorder.requestStop();
-        }
         if (audioRecorder != null) {
             audioRecorder.release();
             audioRecorder = null;
-        }
-        if (microphoneRecorder != null) {
-            microphoneRecorder.release();
-            microphoneRecorder = null;
         }
         if (notifyListener) {
             listener.onAudioCaptureFailed();
