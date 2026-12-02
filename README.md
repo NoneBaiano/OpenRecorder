@@ -7,7 +7,7 @@ An open-source screen recorder for Android with internal audio and a modern inte
 ### Recording
 
 - Record your screen to MP4 files saved in `Movies/Open Recorder`
-- **Audio sources:** no audio, internal audio, microphone, or microphone and internal audio as independent AAC tracks
+- **Audio sources:** no audio, internal audio, microphone, or microphone and internal audio mixed together
 - **Audio sample rate:** 44.1 kHz or 48 kHz
 - **Audio bitrate:** 64, 128, 192, or 256 kbps
 - **Video codec:** H.264 or H.265
