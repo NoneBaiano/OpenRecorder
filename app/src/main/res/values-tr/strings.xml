@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Open Recorder</string>
+    <string name="nav_record">Kaydet</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="nav_recordings">Kayıtlar</string>
+    <string name="record_title">Kaydet</string>
+    <string name="section_appearance">Görünüm</string>
+    <string name="page_scale_label">Sayfa ölçeği</string>
+    <string name="section_options">Seçenekler</string>
+    <string name="section_about">Hakkında</string>
+    <string name="about_this_project">Bu proje hakkında</string>
+    <string name="about_tagline">Açık kaynaklı bir ekran kaydedici!</string>
+    <string name="about_license">Lisans</string>
+    <string name="about_license_value" translatable="false">GPL-3</string>
+    <string name="about_version">Sürüm</string>
+    <string name="about_version_value" translatable="false">1.0.3</string>
+    <string name="version_tap_thanks">Open Recorder’ı kullandığınız için teşekkürler!</string>
+    <string name="open_source_licenses">Açık kaynak lisansları</string>
+    <string name="open_source_license_summary">%1$s, %2$s</string>
+    <string name="navigate_back">Geri dön</string>
+    <string name="library_activity_compose" translatable="false">Activity Compose</string>
+    <string name="library_core_ktx" translatable="false">AndroidX Core KTX</string>
+    <string name="library_androidx_annotation" translatable="false">AndroidX Annotation</string>
+    <string name="library_androidx_runtime_components" translatable="false">Additional AndroidX runtime components</string>
+    <string name="library_navigation_event_compose" translatable="false">AndroidX NavigationEvent Compose</string>
+    <string name="library_compose_foundation" translatable="false">Compose Foundation</string>
+    <string name="library_compose_material3_window_size_class" translatable="false">Compose Material 3 Window Size Class</string>
+    <string name="library_compose_runtime" translatable="false">Compose Runtime</string>
+    <string name="library_compose_ui" translatable="false">Compose UI</string>
+    <string name="library_jspecify" translatable="false">JSpecify</string>
+    <string name="library_kotlin_stdlib" translatable="false">Kotlin Standard Library</string>
+    <string name="library_kotlinx_coroutines" translatable="false">Kotlinx Coroutines</string>
+    <string name="library_material_kolor" translatable="false">MaterialKolor</string>
+    <string name="library_miuix_core" translatable="false">Miuix Core</string>
+    <string name="library_miuix_preference" translatable="false">Miuix Preference</string>
+    <string name="library_miuix_shader" translatable="false">Miuix Shader</string>
+    <string name="library_miuix_squircle" translatable="false">Miuix Squircle</string>
+    <string name="library_miuix_ui" translatable="false">Miuix UI</string>
+    <string name="library_poko_annotations" translatable="false">Poko Annotations</string>
+    <string name="library_aosp_systemui" translatable="false">Android Open Source Project (SystemUI)</string>
+    <string name="library_asterisk_ng" translatable="false">AsteriskNG</string>
+    <string name="license_apache_2" translatable="false">Apache-2.0</string>
+    <string name="license_gpl_3" translatable="false">GPL-3.0-only</string>
+    <string name="license_mit" translatable="false">MIT</string>
+    <string name="version_activity_compose" translatable="false">1.13.0</string>
+    <string name="version_core_ktx" translatable="false">1.17.0</string>
+    <string name="version_compose" translatable="false">1.11.1</string>
+    <string name="version_compose_material3_window_size_class" translatable="false">1.9.0</string>
+    <string name="version_navigation_event" translatable="false">1.1.2</string>
+    <string name="version_kotlin" translatable="false">2.4.10</string>
+    <string name="version_material_kolor" translatable="false">4.1.1</string>
+    <string name="version_miuix" translatable="false">0.9.3</string>
+    <string name="version_poko" translatable="false">0.21.1</string>
+    <string name="version_jspecify" translatable="false">1.0.0</string>
+    <string name="version_asterisk_ng" translatable="false">1.4.2</string>
+    <string name="url_activity_compose" translatable="false">https://developer.android.com/jetpack/androidx/releases/activity#1.13.0</string>
+    <string name="url_androidx" translatable="false">https://developer.android.com/jetpack/androidx</string>
+    <string name="url_core_ktx" translatable="false">https://developer.android.com/jetpack/androidx/releases/core#1.17.0</string>
+    <string name="url_androidx_annotation" translatable="false">https://developer.android.com/jetpack/androidx/releases/annotation</string>
+    <string name="url_navigation_event" translatable="false">https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.2</string>
+    <string name="url_compose_multiplatform" translatable="false">https://github.com/JetBrains/compose-multiplatform</string>
+    <string name="url_jspecify" translatable="false">https://jspecify.dev/</string>
+    <string name="url_kotlin" translatable="false">https://kotlinlang.org/</string>
+    <string name="url_kotlinx_coroutines" translatable="false">https://github.com/Kotlin/kotlinx.coroutines</string>
+    <string name="url_material_kolor" translatable="false">https://github.com/jordond/materialkolor</string>
+    <string name="url_miuix" translatable="false">https://github.com/compose-miuix-ui/miuix</string>
+    <string name="url_poko" translatable="false">https://github.com/drewhamilton/Poko</string>
+    <string name="url_aosp_license" translatable="false">https://source.android.com/docs/setup/about/licenses</string>
+    <string name="url_asterisk_ng" translatable="false">https://github.com/Asterisk4Magisk/AsteriskNG/releases/tag/v1.4.2</string>
+    <string name="view_on_github">Kaynak kodu GitHub’da görüntüle</string>
+    <string name="github_url" translatable="false">https://github.com/NoneBaiano/OpenRecorder</string>
+    <string name="github_open_failed">GitHub açılamadı.</string>
+    <string name="open_license">Lisansı aç</string>
+    <string name="license_url" translatable="false">https://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="license_open_failed">Lisans açılamadı.</string>
+    <string name="section_status">Durum</string>
+    <string name="audio_label">Ses</string>
+    <string name="audio_none">Ses yok</string>
+    <string name="audio_internal">Dahili ses</string>
+    <string name="audio_microphone">Mikrofon</string>
+    <string name="audio_both">Mikrofon ve dahili ses</string>
+    <string name="theme_label">Tema</string>
+    <string name="theme_system">Sistemle aynı</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_monet_system">Sistemle aynı (Monet)</string>
+    <string name="theme_monet_light">Açık (Monet)</string>
+    <string name="theme_monet_dark">Koyu (Monet)</string>
+    <string name="enable_predictive_back">Tahmine dayalı geri hareketini etkinleştir</string>
+    <string name="enable_predictive_back_summary">Geri kaydırırken gidilecek ekranı önizleyin.</string>
+    <string name="sample_rate_label">Örnekleme hızı</string>
+    <string name="sample_rate_44">44,1 kHz</string>
+    <string name="sample_rate_48">48 kHz</string>
+    <string name="video_resolution_label">Çözünürlük</string>
+    <string name="video_resolution_native">Doğal</string>
+    <string name="video_resolution_2160p">2160p</string>
+    <string name="video_resolution_1440p">1440p</string>
+    <string name="video_resolution_1080p">1080p</string>
+    <string name="video_resolution_720p">720p</string>
+    <string name="video_resolution_480p">480p</string>
+    <string name="video_frame_rate_label">Kare hızı</string>
+    <string name="video_frame_rate_auto">Otomatik</string>
+    <string name="video_frame_rate_120">120 fps</string>
+    <string name="video_frame_rate_90">90 fps</string>
+    <string name="video_frame_rate_60">60 fps</string>
+    <string name="video_frame_rate_30">30 fps</string>
+    <string name="force_16_by_9_letterboxing">16:9 siyah kenarlıklı kaydı zorla</string>
+    <string name="force_16_by_9_letterboxing_summary">Kırpmadan tüm görüntüyü 16:9 çerçeveye sığdırın.</string>
+    <string name="stop_when_lock_screen">Ekran kilitlendiğinde durdur</string>
+    <string name="stop_when_lock_screen_summary">Ekran kilitlendiğinde kaydı durdurun.</string>
+    <string name="video_bitrate_label">Video bit hızı</string>
+    <string name="video_bitrate_auto">Otomatik</string>
+    <string name="video_bitrate_4">4 Mbps</string>
+    <string name="video_bitrate_8">8 Mbps</string>
+    <string name="video_bitrate_16">16 Mbps</string>
+    <string name="video_bitrate_24">24 Mbps</string>
+    <string name="video_codec_label">Video kodeği</string>
+    <string name="video_codec_h264">H.264</string>
+    <string name="video_codec_h265">H.265</string>
+    <string name="video_codec_not_supported">%1$s bu cihaz tarafından desteklenmiyor.</string>
+    <string name="recording_countdown_label">Kayıt geri sayımı</string>
+    <string name="countdown_0_seconds">0 saniye</string>
+    <string name="countdown_3_seconds">3 saniye</string>
+    <string name="countdown_5_seconds">5 saniye</string>
+    <string name="countdown_10_seconds">10 saniye</string>
+    <string name="naming_pattern_label">Dosya adlandırma düzeni</string>
+    <string name="naming_pattern_day_month_year">gg-aa-yyyy_ss-dd-sn</string>
+    <string name="naming_pattern_month_day_year">aa-gg-yyyy_ss-dd-sn</string>
+    <string name="naming_pattern_year_month_day">yyyy-aa-gg_ss-dd-sn</string>
+    <string name="naming_pattern_year_day_month">yyyy-gg-aa_ss-dd-sn</string>
+    <string name="recording_orientation_label">Kayıt yönü</string>
+    <string name="orientation_automatic">Otomatik</string>
+    <string name="orientation_portrait">Dikey</string>
+    <string name="orientation_landscape">Yatay</string>
+    <string name="recordings_title">Kayıtlar</string>
+    <string name="recordings_count">Kaydedilen Videolar: %1$d</string>
+    <string name="recordings_loading">Kayıtlar yükleniyor…</string>
+    <string name="recordings_empty">Kayıt yok</string>
+    <string name="recordings_empty_summary">Kaydettiğiniz videolar burada görünecek.</string>
+    <string name="recordings_sort_by">Sıralama ölçütü</string>
+    <string name="recordings_sort_date">Tarih</string>
+    <string name="recordings_sort_size">Boyut</string>
+    <string name="recordings_sort_duration">Süre</string>
+    <string name="recordings_load_error">Kayıtlar yüklenemedi</string>
+    <string name="recordings_load_error_summary">Yeniden denemek için bu sekmeyi tekrar açın.</string>
+    <string name="recordings_selected_count">%1$d seçili</string>
+    <string name="select_recording">Kaydı seç</string>
+    <string name="select_all_recordings">Tüm kayıtları seç</string>
+    <string name="open_recording">Kaydı aç</string>
+    <string name="recording_selected">Seçildi</string>
+    <string name="delete_selected_recordings">Seçili kayıtları sil</string>
+    <string name="clear_recording_selection">Seçimi temizle</string>
+    <string name="recordings_delete_partial">%1$d silindi; %2$d silinemedi.</string>
+    <string name="recordings_delete_failed">Seçili kayıtlar silinemedi.</string>
+    <string name="recordings_delete_canceled">Silme işlemi iptal edildi.</string>
+    <plurals name="recordings_deleted">
+        <item quantity="one">%1$d kayıt silindi.</item>
+        <item quantity="other">%1$d kayıt silindi.</item>
+    </plurals>
+    <string name="recording_untitled">Adsız kayıt</string>
+    <string name="recording_open_failed">Bu videoyu oynatacak uygulama yok.</string>
+    <string name="recording_unavailable">Bu kayıt artık kullanılamıyor.</string>
+    <string name="start_recording">Kaydı başlat</string>
+    <string name="cancel_recording">Kaydı iptal et</string>
+    <string name="stop_recording">Kaydı durdur</string>
+    <string name="status_idle">Devam eden kayıt yok</string>
+    <string name="status_preparing">Kayda hazırlanıyor…</string>
+    <string name="status_recording">Kayıt devam ediyor</string>
+    <string name="status_paused">Kayıt duraklatıldı</string>
+    <string name="status_saving">Kaydediliyor…</string>
+    <string name="status_countdown">Kayıt %1$d saniye içinde başlayacak</string>
+    <string name="status_idle_summary">Ayarlarınızı yapın ve kaydı başlatın</string>
+    <string name="status_preparing_summary">Geri sayımın ardından kayıt başlayacak.</string>
+    <string name="status_recording_summary">Durdurmak için aşağıdaki düğmeyi veya bildirimi kullanın.</string>
+    <string name="status_paused_summary">Bildirimden devam edin veya durdurmak için aşağıdaki düğmeyi kullanın.</string>
+    <string name="status_saving_summary">Video işleniyor ve cihazınıza kaydediliyor.</string>
+    <string name="status_countdown_summary">Kaydetmek istediğiniz ekranı açın.</string>
+    <string name="permission_denied">Open Recorder izni iptal edildi</string>
+    <string name="capture_permission_unavailable">Ekran kaydı bu cihazda kullanılamıyor.</string>
+    <string name="audio_permission_denied">Seçilen ses seçeneği için mikrofon izni gerekiyor.</string>
+    <string name="audio_capture_failed">Ses kaydı başarısız oldu. Video sessiz kaydedilecek.</string>
+    <string name="recording_failed">Kayıt başlatılamadı.</string>
+    <string name="pause_recording_failed">Kayıt duraklatılamadı.</string>
+    <string name="resume_recording_failed">Kayıt sürdürülemedi.</string>
+    <string name="stop_recording_failed">Kayıt durdurulamadı.</string>
+    <string name="saved_success">Kayıt Movies/Open Recorder klasörüne kaydedildi.</string>
+    <string name="notification_channel">Ekran kaydı</string>
+    <string name="notification_recording_title">Ekranınız kaydediliyor</string>
+    <string name="notification_recording_text">Kayıt devam ediyor</string>
+    <string name="notification_paused_time">Duraklatıldı • %1$s</string>
+    <string name="notification_preparing">Kayıt hazırlanıyor…</string>
+    <string name="notification_saving">Video işleniyor ve kaydediliyor…</string>
+    <string name="notification_saved_title">Kaydedildi</string>
+    <string name="notification_saved_text">Videoyu izlemek için dokunun.</string>
+    <string name="notification_error_title">Kayıt hatası</string>
+    <string name="notification_error_text">Video kaydedilemedi.</string>
+    <string name="action_stop">Durdur</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_resume">Devam et</string>
+    <string name="action_share">Paylaş</string>
+    <string name="recording_share_failed">Kayıt paylaşılamadı.</string>
+    <string name="action_delete">Sil</string>
+    <string name="recording_deleted">Kayıt silindi.</string>
+    <string name="recording_delete_failed">Kayıt silinemedi.</string>
+    <string name="share_video">Kaydı paylaş</string>
+    <string name="quick_settings_tile_label">Open Recorder</string>
+    <string name="quick_settings_preparing">Başlatılıyor</string>
+    <string name="quick_settings_recording">Kaydediliyor</string>
+    <string name="quick_settings_paused">Duraklatıldı</string>
+    <string name="quick_settings_saving">Kaydediliyor</string>
+    <string name="quick_settings_stopping">Durduruluyor</string>
+    <string name="quick_settings_description">%1$s, %2$s</string>
+</resources>
