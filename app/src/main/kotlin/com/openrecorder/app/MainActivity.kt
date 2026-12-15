@@ -45,6 +45,7 @@ class MainActivity : ComponentActivity() {
     private var rootExecutor: ExecutorService? = null
     private var rootCheck: Future<*>? = null
     private val rootUiState = mutableStateOf(RootUiState())
+    private val advancedControlsUnlocked = mutableStateOf(false)
     private var countDownTimer: CountDownTimer? = null
     private var stateListenerRegistered = false
     private var recordingsLoadGeneration = 0
@@ -124,6 +125,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         recorderPreferences = RecorderPreferences(this)
+        advancedControlsUnlocked.value = recorderPreferences.loadAdvancedControlsUnlocked()
         rootUiState.value = RootUiState(
             enabled = recorderPreferences.loadRootCapture(),
             showTouches = recorderPreferences.loadShowTouches(),
@@ -385,6 +387,7 @@ class MainActivity : ComponentActivity() {
                             onViewOnGitHub = ::viewOnGitHub,
                             onViewLicense = ::viewLicense,
                             onOpenExternalUrl = ::viewOpenSourceLicense,
+                            onAdvancedControlsUnlocked = ::unlockAdvancedControls,
                         )
                     },
                     othersContent = {
@@ -394,7 +397,8 @@ class MainActivity : ComponentActivity() {
                             rootCapture = rootState.enabled,
                             showTouches = rootState.showTouches,
                             rootStatus = rootState.status,
-                            optionsEnabled = recordState.recordingState == RecordingState.IDLE &&
+                            optionsEnabled = advancedControlsUnlocked.value &&
+                                recordState.recordingState == RecordingState.IDLE &&
                                 recordState.countdownSeconds == null,
                             onRootCaptureChanged = ::setRootCapture,
                             onShowTouchesChanged = ::setShowTouches,
@@ -795,6 +799,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun unlockAdvancedControls() {
+        if (recorderPreferences.unlockAdvancedControls()) {
+            rootUiState.value = RootUiState()
+            advancedControlsUnlocked.value = true
+        }
+    }
+
     private fun setRootCapture(enabled: Boolean) {
         if (!canChangeRoot()) return
         if (enabled) {
@@ -816,7 +827,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun canChangeRoot(): Boolean =
-        RecordingState.get() == RecordingState.IDLE &&
+        advancedControlsUnlocked.value &&
+            RecordingState.get() == RecordingState.IDLE &&
             recordScreenUiState.value.countdownSeconds == null &&
             rootUiState.value.status != RootAccessProbe.Status.CHECKING
 

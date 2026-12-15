@@ -58,16 +58,37 @@ internal class RecorderPreferences(context: Context) {
 
     fun loadFloatingBottomBar(): Boolean = preferences.getBoolean(KEY_FLOATING_BOTTOM_BAR, false)
 
-    fun loadRootCapture(): Boolean = preferences.getBoolean(KEY_ROOT_CAPTURE, false)
+    fun loadAdvancedControlsUnlocked(): Boolean = preferences.getBoolean(
+        KEY_ADVANCED_CONTROLS_UNLOCKED,
+        false,
+    )
 
-    fun saveRootCapture(value: Boolean) {
-        preferences.edit().putBoolean(KEY_ROOT_CAPTURE, value).apply()
+    fun unlockAdvancedControls(): Boolean {
+        if (loadAdvancedControlsUnlocked()) return false
+        preferences.edit()
+            .putBoolean(KEY_ADVANCED_CONTROLS_UNLOCKED, true)
+            .putBoolean(KEY_ROOT_CAPTURE, false)
+            .putBoolean(KEY_SHOW_TOUCHES, false)
+            .apply()
+        return true
     }
 
-    fun loadShowTouches(): Boolean = preferences.getBoolean(KEY_SHOW_TOUCHES, false)
+    fun loadRootCapture(): Boolean = loadAdvancedControlsUnlocked() &&
+        preferences.getBoolean(KEY_ROOT_CAPTURE, false)
+
+    fun saveRootCapture(value: Boolean) {
+        preferences.edit()
+            .putBoolean(KEY_ROOT_CAPTURE, value && loadAdvancedControlsUnlocked())
+            .apply()
+    }
+
+    fun loadShowTouches(): Boolean = loadAdvancedControlsUnlocked() &&
+        preferences.getBoolean(KEY_SHOW_TOUCHES, false)
 
     fun saveShowTouches(value: Boolean) {
-        preferences.edit().putBoolean(KEY_SHOW_TOUCHES, value).apply()
+        preferences.edit()
+            .putBoolean(KEY_SHOW_TOUCHES, value && loadAdvancedControlsUnlocked())
+            .apply()
     }
 
     fun saveFloatingBottomBar(value: Boolean) {
@@ -196,6 +217,7 @@ internal class RecorderPreferences(context: Context) {
         const val KEY_PAGE_SCALE = "page_scale"
         const val KEY_ENABLE_PREDICTIVE_BACK = "enable_predictive_back"
         const val KEY_FLOATING_BOTTOM_BAR = "floating_bottom_bar"
+        const val KEY_ADVANCED_CONTROLS_UNLOCKED = "advanced_controls_unlocked"
         const val KEY_ROOT_CAPTURE = "root_capture"
         const val KEY_SHOW_TOUCHES = "show_touches_while_recording"
         const val KEY_DISABLE_PREDICTIVE_BACK_LEGACY = "disable_predictive_back"

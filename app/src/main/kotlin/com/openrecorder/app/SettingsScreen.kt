@@ -120,6 +120,7 @@ internal fun SettingsScreen(
     onViewOnGitHub: () -> Unit,
     onViewLicense: () -> Unit,
     onOpenExternalUrl: (String) -> Unit,
+    onAdvancedControlsUnlocked: () -> Unit,
 ) {
     var pageScaleSlider by remember(pageScale) { mutableFloatStateOf(pageScale.toFloat()) }
     var settingsPage by rememberSaveable { mutableIntStateOf(SETTINGS_PAGE_MAIN) }
@@ -528,6 +529,7 @@ internal fun SettingsScreen(
                     onVersionClick = {
                         val updatedTapCount = versionTapCount + 1
                         if (updatedTapCount >= VERSION_TAPS_REQUIRED) {
+                            onAdvancedControlsUnlocked()
                             Toast.makeText(
                                 context,
                                 R.string.version_tap_thanks,
