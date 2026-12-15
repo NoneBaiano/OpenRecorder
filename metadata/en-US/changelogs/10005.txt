@@ -1,1 +1,4 @@
-
+• Added optional root capture for FLAG_SECURE-protected screens on compatible devices
+• Added Show touches during recording, with automatic restoration of the previous setting
+• Added root access verification in Others
+• Added error handling for root authorization and capture failures
