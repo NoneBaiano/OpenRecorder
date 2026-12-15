@@ -32,6 +32,7 @@ An open-source screen recorder for Android with internal audio and a modern inte
 
 - Lists the videos recorded by Open Recorder, with total count
 - Sort by date, size, or duration
+- View each recording's file size, duration, and date
 - Open a video in your default player
 - Share one or multiple selected recordings with other apps
 - Select one, several, or all recordings and delete them (Android asks you to confirm)
@@ -45,6 +46,13 @@ An open-source screen recorder for Android with internal audio and a modern inte
 - Optional floating bottom navigation bar (off by default)
 - Settings are saved between sessions
 
+### Advanced controls (root)
+
+- Check root access from the Others tab
+- Optional root capture for screens protected by `FLAG_SECURE` on compatible devices
+- Show touches during recording, with automatic restoration of the previous setting
+- Root features require superuser authorization and are off by default
+
 ### About
 
 - Project page with a link to the source code and the GPL-3.0 license
@@ -57,6 +65,7 @@ An open-source screen recorder for Android with internal audio and a modern inte
 - Backups are disabled
 - Recordings stay on your device
 - Other apps are not allowed to capture Open Recorder's audio
+- No storage permission is required to save recordings
 
 ## Permissions
 
@@ -71,13 +80,14 @@ An open-source screen recorder for Android with internal audio and a modern inte
 ## Requirements
 
 Android 10 (API 29) or later.
+Standard recording does not require root. The optional advanced controls require root access and superuser authorization.
 
 ## Limitations
 
-These come from Android itself, not from this app:
-
-- Android asks for your confirmation every time you start a recording.
-- Apps that block capture (DRM video, banking apps, anything using `FLAG_SECURE`) can appear black or silent.
+- Android asks for your confirmation every time you start a recording, including when root capture is enabled.
+- Without root capture, apps using `FLAG_SECURE` can appear black.
+- Root capture depends on device support and does not bypass DRM.
+- Root capture records the entire screen; single-app capture is unavailable in this mode.
 - Internal audio only includes apps that allow playback capture.
 
 ## Credits
@@ -86,6 +96,7 @@ These come from Android itself, not from this app:
 - UI built with [Miuix](https://github.com/compose-miuix-ui/miuix) for Compose
 - Dynamic colors powered by [MaterialKolor](https://github.com/jordond/materialkolor)
 - Navigation and UI are adapted from [AsteriskNG](https://github.com/Asterisk4Magisk/AsteriskNG) (Copyright 2026, AsteriskNG contributors), licensed under GPL-3.0.
+- Root service support powered by [libsu](https://github.com/topjohnwu/libsu) (Core and Service), licensed under Apache-2.0
 See [NOTICE](NOTICE) for full third-party attributions.
 
 ## License
