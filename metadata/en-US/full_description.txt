@@ -36,6 +36,12 @@ No ads, no trackers, and no internet permission. Your recordings stay on your de
 • Optional predictive back gesture animations
 • Optional floating bottom navigation bar
 
+<b>Advanced controls (root)</b>
+• Check root access from the Others tab
+• Optional root capture for FLAG_SECURE-protected screens on compatible devices
+• Show touches during recording, with automatic restoration of the previous setting
+• Root features require superuser authorization and are off by default
+
 <b>Privacy</b>
 • No internet permission
 • No ads, no analytics, no crash reporting, no tracking
@@ -43,8 +49,9 @@ No ads, no trackers, and no internet permission. Your recordings stay on your de
 • Other apps are not allowed to capture Open Recorder's audio
 
 <b>Limitations</b>
-• Android asks for your confirmation every time you start a recording
-• Apps that block capture, such as DRM video or apps using FLAG_SECURE, can appear black or silent
+• Android asks for your confirmation every time you start a recording, including when root capture is enabled
+• Without root capture, apps using FLAG_SECURE can appear black
+• Root capture depends on device support and does not bypass DRM
 • Internal audio only includes apps that allow playback capture
 • Playback of independent audio tracks depends on the video player
 
