@@ -221,4 +221,20 @@
     <string name="quick_settings_saving">Saving</string>
     <string name="quick_settings_stopping">Stopping</string>
     <string name="quick_settings_description">%1$s, %2$s</string>
+    <string name="root_capture">Root capture</string>
+    <string name="show_touches">Show touches</string>
+    <string name="section_root">Root</string>
+    <string name="root_capture_summary">Record screens protected by FLAG_SECURE on compatible devices. Does not bypass DRM.</string>
+    <string name="root_check_access">Check root access</string>
+    <string name="root_status_unchecked">Not checked in this app session. Tap to request root access.</string>
+    <string name="root_status_checking">Waiting for root authorization...</string>
+    <string name="root_status_granted">Root access granted (UID 0).</string>
+    <string name="root_status_denied">Root access denied. Allow Open Recorder in your root manager and retry.</string>
+    <string name="root_status_unavailable">Root is unavailable. The su command could not be started.</string>
+    <string name="root_status_timeout">The root request timed out. Check your root manager and retry.</string>
+    <string name="root_status_error">Could not verify root access. Tap to retry.</string>
+    <string name="root_capture_failed">Root setup failed. Check your root authorization and device support, or disable the selected root options in Others.</string>
+    <string name="library_libsu">libsu (Core and Service)</string>
+    <string name="version_libsu" translatable="false">6.0.0</string>
+    <string name="url_libsu" translatable="false">https://github.com/topjohnwu/libsu</string>
 </resources>

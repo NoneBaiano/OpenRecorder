@@ -98,6 +98,7 @@ internal fun RecorderApp(
     onRecordingsVisible: () -> Unit,
     recordContent: @Composable () -> Unit,
     settingsContent: @Composable () -> Unit,
+    othersContent: @Composable () -> Unit,
     recordingsContent: @Composable () -> Unit,
 ) {
     val pagerState = rememberPagerState(
@@ -180,7 +181,7 @@ internal fun RecorderApp(
                     when (page) {
                         RECORD_PAGE -> recordContent()
                         SETTINGS_PAGE -> settingsContent()
-                        OTHERS_PAGE -> OthersScreen()
+                        OTHERS_PAGE -> othersContent()
                         else -> recordingsContent()
                     }
                 }

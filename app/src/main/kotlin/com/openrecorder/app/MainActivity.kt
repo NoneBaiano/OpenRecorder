@@ -8,6 +8,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
+import android.media.projection.MediaProjectionConfig
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
 
 class MainActivity : ComponentActivity() {
     private val projectionManager by lazy(LazyThreadSafetyMode.NONE) {
@@ -40,6 +42,9 @@ class MainActivity : ComponentActivity() {
         RecordingRepository(applicationContext)
     }
     private var recordingsExecutor: ExecutorService? = null
+    private var rootExecutor: ExecutorService? = null
+    private var rootCheck: Future<*>? = null
+    private val rootUiState = mutableStateOf(RootUiState())
     private var countDownTimer: CountDownTimer? = null
     private var stateListenerRegistered = false
     private var recordingsLoadGeneration = 0
@@ -119,6 +124,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         recorderPreferences = RecorderPreferences(this)
+        rootUiState.value = RootUiState(
+            enabled = recorderPreferences.loadRootCapture(),
+            showTouches = recorderPreferences.loadShowTouches(),
+        )
         appUiState = mutableStateOf(
             AppUiState(
                 selectedThemeMode = recorderPreferences.loadThemeMode(),
@@ -179,14 +188,16 @@ class MainActivity : ComponentActivity() {
                         RecorderScreen(
                             recordingState = recordState.recordingState,
                             countdownSeconds = recordState.countdownSeconds,
-                            actionEnabled = recordState.recordingState != RecordingState.SAVING,
+                            actionEnabled = recordState.recordingState != RecordingState.SAVING &&
+                                rootUiState.value.status != RootAccessProbe.Status.CHECKING,
                             onActionClick = ::onRecordButtonClicked,
                         )
                     },
                     settingsContent = {
                         val settingsState = recordingSettingsUiState.value
                         val recordState = recordScreenUiState.value
-                        val optionsEnabled = recordState.recordingState == RecordingState.IDLE &&
+                        val optionsEnabled = rootUiState.value.status != RootAccessProbe.Status.CHECKING &&
+                            recordState.recordingState == RecordingState.IDLE &&
                             recordState.countdownSeconds == null
                         SettingsScreen(
                             selectedThemeIndex = appState.selectedThemeMode,
@@ -376,6 +387,20 @@ class MainActivity : ComponentActivity() {
                             onOpenExternalUrl = ::viewOpenSourceLicense,
                         )
                     },
+                    othersContent = {
+                        val rootState = rootUiState.value
+                        val recordState = recordScreenUiState.value
+                        OthersScreen(
+                            rootCapture = rootState.enabled,
+                            showTouches = rootState.showTouches,
+                            rootStatus = rootState.status,
+                            optionsEnabled = recordState.recordingState == RecordingState.IDLE &&
+                                recordState.countdownSeconds == null,
+                            onRootCaptureChanged = ::setRootCapture,
+                            onShowTouchesChanged = ::setShowTouches,
+                            onCheckRoot = { checkRootAccess(enableOnGrant = false) },
+                        )
+                    },
                     recordingsContent = {
                         val state = recordingsUiState.value
                         RecordingsScreen(
@@ -424,6 +449,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         cancelCountdownUi()
+        rootCheck?.cancel(true)
+        rootExecutor?.shutdownNow()
         recordingsExecutor?.shutdownNow()
         recordingsExecutor = null
         super.onDestroy()
@@ -641,6 +668,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun onRecordButtonClicked() {
+        if (rootUiState.value.status == RootAccessProbe.Status.CHECKING) return
         val state = recordScreenUiState.value
         when {
             state.countdownSeconds != null || state.recordingState == RecordingState.PREPARING -> {
@@ -707,7 +735,17 @@ class MainActivity : ComponentActivity() {
 
     private fun requestCapturePermission() {
         try {
-            captureLauncher.launch(projectionManager.createScreenCaptureIntent())
+            // Root always mirrors the entire display; do not offer per-app capture.
+            val captureIntent = if (recorderPreferences.loadRootCapture() &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+            ) {
+                projectionManager.createScreenCaptureIntent(
+                    MediaProjectionConfig.createConfigForDefaultDisplay(),
+                )
+            } else {
+                projectionManager.createScreenCaptureIntent()
+            }
+            captureLauncher.launch(captureIntent)
         } catch (_: RuntimeException) {
             showToast(R.string.capture_permission_unavailable, Toast.LENGTH_LONG)
         }
@@ -740,6 +778,8 @@ class MainActivity : ComponentActivity() {
             state.selectedVideoCodec,
             state.selectedNamingPattern,
             state.selectedOrientation,
+            recorderPreferences.loadRootCapture(),
+            recorderPreferences.loadShowTouches(),
             recordingStartTime,
         )
 
@@ -752,6 +792,57 @@ class MainActivity : ComponentActivity() {
             }
         } catch (_: RuntimeException) {
             showToast(R.string.recording_failed, Toast.LENGTH_LONG)
+        }
+    }
+
+    private fun setRootCapture(enabled: Boolean) {
+        if (!canChangeRoot()) return
+        if (enabled) {
+            checkRootAccess(enableOnGrant = true)
+        } else {
+            recorderPreferences.saveRootCapture(false)
+            rootUiState.value = rootUiState.value.copy(enabled = false)
+        }
+    }
+
+    private fun setShowTouches(enabled: Boolean) {
+        if (!canChangeRoot()) return
+        if (enabled) {
+            checkRootAccess(enableOnGrant = false, enableTouchesOnGrant = true)
+        } else {
+            recorderPreferences.saveShowTouches(false)
+            rootUiState.value = rootUiState.value.copy(showTouches = false)
+        }
+    }
+
+    private fun canChangeRoot(): Boolean =
+        RecordingState.get() == RecordingState.IDLE &&
+            recordScreenUiState.value.countdownSeconds == null &&
+            rootUiState.value.status != RootAccessProbe.Status.CHECKING
+
+    private fun checkRootAccess(enableOnGrant: Boolean, enableTouchesOnGrant: Boolean = false) {
+        if (!canChangeRoot()) return
+        rootUiState.value = rootUiState.value.copy(status = RootAccessProbe.Status.CHECKING)
+        val executor = rootExecutor ?: Executors.newSingleThreadExecutor().also {
+            rootExecutor = it
+        }
+        rootCheck = executor.submit {
+            val result = RootAccessProbe.check()
+            runOnUiThread {
+                if (!isDestroyed) {
+                    val enabled = result == RootAccessProbe.Status.GRANTED &&
+                        (enableOnGrant || rootUiState.value.enabled)
+                    val showTouches = result == RootAccessProbe.Status.GRANTED &&
+                        (enableTouchesOnGrant || rootUiState.value.showTouches)
+                    recorderPreferences.saveRootCapture(enabled)
+                    recorderPreferences.saveShowTouches(showTouches)
+                    rootUiState.value = RootUiState(
+                        enabled = enabled,
+                        showTouches = showTouches,
+                        status = result,
+                    )
+                }
+            }
         }
     }
 

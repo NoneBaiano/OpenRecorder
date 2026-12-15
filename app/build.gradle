@@ -51,6 +51,7 @@ android {
 
     buildFeatures {
         compose true
+        aidl true
     }
 
     dependenciesInfo {
@@ -60,6 +61,8 @@ android {
 }
 
 dependencies {
+    implementation 'com.github.topjohnwu.libsu:core:6.0.0'
+    implementation 'com.github.topjohnwu.libsu:service:6.0.0'
     implementation 'androidx.activity:activity-compose:1.13.0'
     implementation 'androidx.core:core-ktx:1.17.0'
     implementation 'org.jetbrains.compose.ui:ui:1.11.1'

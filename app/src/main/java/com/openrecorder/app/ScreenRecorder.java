@@ -29,6 +29,7 @@ import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 final class ScreenRecorder {
     interface Listener {
@@ -55,6 +56,8 @@ final class ScreenRecorder {
     private final int videoCodec;
     private final String namingPattern;
     private final int recordingOrientation;
+    private final boolean rootCapture;
+    private final boolean showTouches;
     private final Listener listener;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final MediaProjection.Callback projectionCallback;
@@ -63,6 +66,8 @@ final class ScreenRecorder {
     private final AtomicLong capturedContentSize = new AtomicLong();
 
     private MediaProjection projection;
+    private volatile RootCaptureClient rootCaptureClient;
+    private final AtomicBoolean preparationCancelled = new AtomicBoolean();
     private VideoTrackRecorder videoRecorder;
     private VirtualDisplay virtualDisplay;
     private Surface surface;
@@ -95,8 +100,12 @@ final class ScreenRecorder {
             int videoCodec,
             String namingPattern,
             int recordingOrientation,
+            boolean rootCapture,
+            boolean showTouches,
             Listener listener) {
         this.context = context.getApplicationContext();
+        this.rootCapture = rootCapture;
+        this.showTouches = showTouches;
         this.resultCode = resultCode;
         this.resultData = resultData;
         this.audioSource = audioSource;
@@ -179,6 +188,15 @@ final class ScreenRecorder {
 
         reconfigureCaptureSize(awaitAccurateCaptureSize(preparedCaptureSize));
 
+        if (rootCapture || showTouches) {
+            rootCaptureClient = new RootCaptureClient(listener::onProjectionStopped);
+            if (preparationCancelled.get()) {
+                rootCaptureClient.close();
+                throw new RootCaptureException("Root preparation cancelled");
+            }
+            rootCaptureClient.connect(context);
+        }
+
         if (audioSource != AudioSource.NONE) {
             try {
                 audioRecorder = new InternalAudioRecorder(
@@ -205,6 +223,13 @@ final class ScreenRecorder {
         prepared = true;
     }
 
+    // Called without the recorder monitor so Stop can cancel an in-flight su prompt.
+    void cancelPreparation() {
+        preparationCancelled.set(true);
+        RootCaptureClient client = rootCaptureClient;
+        if (client != null) client.close();
+    }
+
     synchronized void start() throws IOException {
         if (started || stopped) {
             throw new IllegalStateException("ScreenRecorder is single-use");
@@ -215,9 +240,20 @@ final class ScreenRecorder {
         timeline = new RecordingTimeline(System.nanoTime());
         started = true;
 
+        if (showTouches) {
+            // Do not alter Android's setting during preparation or the countdown.
+            rootCaptureClient.enableShowTouches();
+        }
         videoRecorder.start(timeline);
         try {
-            virtualDisplay.setSurface(surface);
+            if (rootCapture) {
+                // Root supplies the video. MediaProjection remains authorized for audio
+                // and the foreground service, with its video surface left detached.
+                rootCaptureClient.start(surface, preparedCaptureSize.width,
+                        preparedCaptureSize.height, preparedCaptureSize.densityDpi);
+            } else {
+                virtualDisplay.setSurface(surface);
+            }
         } catch (RuntimeException error) {
             throw new IOException("Unable to connect the capture surface", error);
         }
@@ -372,6 +408,7 @@ final class ScreenRecorder {
     }
 
     private void releaseCaptureResources() {
+        closeRootCapture();
         if (virtualDisplay != null) {
             try {
                 virtualDisplay.release();
@@ -451,6 +488,7 @@ final class ScreenRecorder {
     }
 
     private void detachCaptureSurface() {
+        closeRootCapture();
         if (virtualDisplay == null) {
             return;
         }
@@ -458,6 +496,13 @@ final class ScreenRecorder {
             virtualDisplay.setSurface(null);
         } catch (RuntimeException error) {
             Log.w(TAG, "Unable to detach the capture surface", error);
+        }
+    }
+
+    private void closeRootCapture() {
+        if (rootCaptureClient != null) {
+            rootCaptureClient.close();
+            rootCaptureClient = null;
         }
     }
 

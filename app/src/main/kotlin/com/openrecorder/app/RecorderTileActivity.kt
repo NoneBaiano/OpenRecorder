@@ -6,6 +6,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
+import android.media.projection.MediaProjectionConfig
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
@@ -121,7 +122,16 @@ class RecorderTileActivity : ComponentActivity() {
 
     private fun requestCapturePermission() {
         try {
-            captureLauncher.launch(projectionManager.createScreenCaptureIntent())
+            val captureIntent = if (recorderPreferences.loadRootCapture() &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+            ) {
+                projectionManager.createScreenCaptureIntent(
+                    MediaProjectionConfig.createConfigForDefaultDisplay(),
+                )
+            } else {
+                projectionManager.createScreenCaptureIntent()
+            }
+            captureLauncher.launch(captureIntent)
         } catch (_: RuntimeException) {
             showToast(R.string.capture_permission_unavailable, Toast.LENGTH_LONG)
             finishWithoutAnimation()
@@ -147,6 +157,8 @@ class RecorderTileActivity : ComponentActivity() {
             recorderPreferences.loadVideoCodec(),
             recorderPreferences.loadNamingPattern(),
             recorderPreferences.loadOrientation(),
+            recorderPreferences.loadRootCapture(),
+            recorderPreferences.loadShowTouches(),
             SystemClock.elapsedRealtime() + countdownMillis,
         )
 

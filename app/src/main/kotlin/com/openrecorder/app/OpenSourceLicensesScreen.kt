@@ -233,4 +233,10 @@ private val OPEN_SOURCE_LIBRARIES = listOf(
         licenseRes = R.string.license_gpl_3,
         websiteRes = R.string.url_asterisk_ng,
     ),
+    OpenSourceLibrary(
+        nameRes = R.string.library_libsu,
+        versionRes = R.string.version_libsu,
+        licenseRes = R.string.license_apache_2,
+        websiteRes = R.string.url_libsu,
+    ),
 )

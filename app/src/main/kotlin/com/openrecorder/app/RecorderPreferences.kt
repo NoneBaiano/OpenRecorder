@@ -58,6 +58,18 @@ internal class RecorderPreferences(context: Context) {
 
     fun loadFloatingBottomBar(): Boolean = preferences.getBoolean(KEY_FLOATING_BOTTOM_BAR, false)
 
+    fun loadRootCapture(): Boolean = preferences.getBoolean(KEY_ROOT_CAPTURE, false)
+
+    fun saveRootCapture(value: Boolean) {
+        preferences.edit().putBoolean(KEY_ROOT_CAPTURE, value).apply()
+    }
+
+    fun loadShowTouches(): Boolean = preferences.getBoolean(KEY_SHOW_TOUCHES, false)
+
+    fun saveShowTouches(value: Boolean) {
+        preferences.edit().putBoolean(KEY_SHOW_TOUCHES, value).apply()
+    }
+
     fun saveFloatingBottomBar(value: Boolean) {
         preferences.edit().putBoolean(KEY_FLOATING_BOTTOM_BAR, value).apply()
     }
@@ -184,6 +196,8 @@ internal class RecorderPreferences(context: Context) {
         const val KEY_PAGE_SCALE = "page_scale"
         const val KEY_ENABLE_PREDICTIVE_BACK = "enable_predictive_back"
         const val KEY_FLOATING_BOTTOM_BAR = "floating_bottom_bar"
+        const val KEY_ROOT_CAPTURE = "root_capture"
+        const val KEY_SHOW_TOUCHES = "show_touches_while_recording"
         const val KEY_DISABLE_PREDICTIVE_BACK_LEGACY = "disable_predictive_back"
         const val KEY_AUDIO_SOURCE = "audio_source"
         const val KEY_SAMPLE_RATE = "sample_rate"

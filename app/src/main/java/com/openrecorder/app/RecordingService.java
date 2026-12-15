@@ -48,6 +48,8 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
             "com.openrecorder.app.action.DELETE";
 
     private static final String EXTRA_RESULT_CODE = "result_code";
+    private static final String EXTRA_ROOT_CAPTURE = "root_capture";
+    private static final String EXTRA_SHOW_TOUCHES = "show_touches";
     private static final String EXTRA_RESULT_DATA = "result_data";
     private static final String EXTRA_AUDIO_SOURCE = "audio_source";
     private static final String EXTRA_SAMPLE_RATE = "sample_rate";
@@ -109,10 +111,14 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
             int videoCodec,
             String namingPattern,
             int recordingOrientation,
+            boolean rootCapture,
+            boolean showTouches,
             long startAtElapsedRealtime) {
         return new Intent(context, RecordingService.class)
                 .setAction(ACTION_START)
                 .putExtra(EXTRA_RESULT_CODE, resultCode)
+                .putExtra(EXTRA_ROOT_CAPTURE, rootCapture)
+                .putExtra(EXTRA_SHOW_TOUCHES, showTouches)
                 .putExtra(EXTRA_RESULT_DATA, resultData)
                 .putExtra(EXTRA_AUDIO_SOURCE, audioSource.ordinal())
                 .putExtra(EXTRA_SAMPLE_RATE, RecordingOptions.normalizeSampleRate(sampleRate))
@@ -295,6 +301,8 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
                     videoCodec,
                     namingPattern,
                     recordingOrientation,
+                    intent.getBooleanExtra(EXTRA_ROOT_CAPTURE, false),
+                    intent.getBooleanExtra(EXTRA_SHOW_TOUCHES, false),
                     this);
             recorder = pendingRecorder;
 
@@ -701,6 +709,7 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
         }
         recorder = null;
         boolean shouldSave = recorderStarted.get();
+        if (!shouldSave) activeRecorder.cancelPreparation();
         if (shouldSave) {
             setRecordingState(RecordingState.SAVING);
             notificationManager.notify(NOTIFICATION_ID, createSavingNotification());
@@ -748,10 +757,17 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
         }
         runOnMainThread(() -> Toast.makeText(
                 this,
-                R.string.recording_failed,
+                isRootCaptureFailure(error) ? R.string.root_capture_failed : R.string.recording_failed,
                 Toast.LENGTH_LONG).show());
         notificationManager.notify(SAVED_NOTIFICATION_ID, createErrorNotification());
         finishService();
+    }
+
+    private static boolean isRootCaptureFailure(Throwable error) {
+        for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+            if (cause instanceof RootCaptureException) return true;
+        }
+        return false;
     }
 
     private void finishService() {
@@ -813,6 +829,7 @@ public class RecordingService extends Service implements ScreenRecorder.Listener
         ScreenRecorder activeRecorder = recorder;
         recorder = null;
         if (activeRecorder != null) {
+            activeRecorder.cancelPreparation();
             activeRecorder.release();
         }
         setRecordingState(RecordingState.IDLE);
